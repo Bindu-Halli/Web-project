@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="VRIF - Visvesvaraya Research and Innovation Foundation, Belagavi. Promoting innovation, research and entrepreneurship at VTU.">
+  <title>VRIF - Visvesvaraya Research and Innovation Foundation | VTU Belagavi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #005792;
+      --secondary: #00c2cb;
+      --dark: #0f2027;
+      --light: #f4f4f9;
+      --accent: #2c5364;
+      --white: #ffffff;
+      --gray: #6c757d;
+    }
+
+    /* Add animation keyframes */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Add animation classes */
+    .animate-fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+
+    .animate-slide-in {
+      animation: slideIn 0.8s ease-out forwards;
+    }
+
+    .animate-pulse {
+      animation: pulse 2s infinite;
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Enhance existing transitions */
+    nav a {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .contact-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      background: var(--white);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .social-links a {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .social-links a:hover {
+      transform: translateY(-5px) rotate(360deg);
+      background: var(--secondary);
+    }
+
+    /* Add animation to hero section */
+    header h1 {
+      animation: fadeIn 1s ease-out 0.5s forwards;
+      opacity: 0;
+    }
+
+    header p {
+      animation: fadeIn 1s ease-out 1s forwards;
+      opacity: 0;
+    }
+
+    /* Add animation to sections */
+    section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Add animation to form elements */
+    .form-group {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .form-group.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Add animation to footer */
+    .footer-container > div {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .footer-container > div.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light);
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--dark), var(--accent));
+      color: var(--white);
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://vtu.ac.in/wp-content/uploads/2022/03/vtu-campus.jpg') center/cover;
+      opacity: 0.2;
+      z-index: 0;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    nav {
+      background-color: var(--primary);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav a:hover {
+      background-color: var(--secondary);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    nav a i {
+      font-size: 1rem;
+    }
+
+    .hero-container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      position: relative;
+    }
+
+    .hero-slider {
+      display: flex;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      height: 400px;
+    }
+
+    .hero-slide {
+      min-width: 100%;
+      transition: transform 0.5s ease;
+      position: relative;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: var(--white);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .slider-nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 1rem;
+      z-index: 10;
+    }
+
+    .slider-btn {
+      background: rgba(255,255,255,0.5);
+      color: var(--dark);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .slider-btn:hover {
+      background: var(--white);
+      transform: scale(1.1);
+    }
+
+    section {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: 2rem auto;
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    }
+
+    section h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background-color: var(--secondary);
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card-img {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-img img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-content h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    ul li {
+      margin-bottom: 0.8rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    ul li::before {
+      content: '\f054';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: var(--secondary);
+      font-size: 0.8rem;
+      top: 0.3rem;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    form input:focus, form select:focus, form textarea:focus {
+      border-color: var(--secondary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0,194,203,0.2);
+    }
+
+    form button {
+      background-color: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    form button:hover {
+      background-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,194,203,0.3);
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      background: var(--light);
+      padding: 1.5rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-text h3 {
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-text a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-text a:hover {
+      color: var(--secondary);
+    }
+
+    footer {
+      background: linear-gradient(135deg, var(--dark), var(--accent));
+      color: var(--white);
+      padding: 3rem 2rem;
+      margin-top: 3rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-logo i {
+      color: var(--secondary);
+    }
+
+    .footer-about p {
+      margin-bottom: 1rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      color: var(--white);
+      background: rgba(255,255,255,0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .footer-links h3, .footer-contact h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-links h3::after, .footer-contact h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background-color: var(--secondary);
+    }
+
+    .footer-links ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+      padding-left: 5px;
+    }
+
+    .footer-links a i {
+      font-size: 0.8rem;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 768px) {
+      nav a {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .hero-slider {
+        height: 300px;
+      }
+
+      section {
+        padding: 2rem 1.5rem;
+      }
+
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>VRIF - Visvesvaraya Research and Innovation Foundation</h1>
+    <p>Empowering Innovation, Research, and Entrepreneurship at VTU Belagavi</p>
+  </header>
+
+  <nav>
+    <a href="#home"><i class="fas fa-home"></i> Home</a>
+    <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+    <a href="#programs"><i class="fas fa-project-diagram"></i> Programs</a>
+    <a href="#gallery"><i class="fas fa-images"></i> Gallery</a>
+    <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="#apply"><i class="fas fa-edit"></i> Apply</a>
+  </nav>
+
+  <div class="hero-container">
+    <div class="hero-slider">
+      <div class="hero-slide">
+        <img src="https://th-i.thgim.com/public/todays-paper/dww130/article67056330.ece/alternates/FREE_1200/Nearby1_Jul070_G1GBESM2E.3.jpg.jpg" alt="VTU Campus">
+        <div class="slide-caption">
+          <h3>VTU Belagavi Campus</h3>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <img src="https://vtu.ac.in/wp-content/uploads/2019/08/vtu-banner-1a-1516x552.jpg" alt="VRIF Lab">
+        <div class="slide-caption">
+          <h3>VRIF Innovation Lab</h3>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <img src="https://vtu.ac.in/wp-content/uploads/2021/03/Research.jpg" alt="Research at VRIF">
+        <div class="slide-caption">
+          <h3>Research Facilities at VRIF</h3>
+        </div>
+      </div>
+    </div>
+    <div class="slider-nav">
+      <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+      <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <section id="home">
+    <h2>Welcome to VRIF</h2>
+    <p>VRIF (Visvesvaraya Research and Innovation Foundation) is a pioneering initiative by Visvesvaraya Technological University, Belagavi, dedicated to fostering research, innovation, and industry-academia collaboration.</p>
+    <p>Our foundation provides state-of-the-art facilities, mentorship programs, and funding opportunities to nurture the next generation of innovators and entrepreneurs from VTU's vast network of colleges across Karnataka.</p>
+    
+    <div class="grid-container">
+      <div class="card">
+        <div class="card-img">
+          <img src="https://belagaviinfra.co.in/wp-content/uploads/2021/03/images-2021-03-08T065851.538-1.jpeg" alt="Incubation Center">
+        </div>
+        <div class="card-content">
+          <h3>Incubation Center</h3>
+          <p>Supporting startups with infrastructure, mentorship, and funding to transform ideas into viable businesses.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://www.aiet.org.in/wp-content/uploads/2019/11/VTU.jpg" alt="Research Lab">
+        </div>
+        <div class="card-content">
+          <h3>Research Labs</h3>
+          <p>Advanced research facilities for faculty and students to work on cutting-edge technologies.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTpF9EGQ2OMTg0FjzflU6_R50pWsTBiI1MTQ&s" alt="Industry Collaboration">
+        </div>
+        <div class="card-content">
+          <h3>Industry Partnerships</h3>
+          <p>Bridging the gap between academia and industry through collaborative projects and internships.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About VRIF</h2>
+    <p>Established as a Section 8 company by Visvesvaraya Technological University, VRIF serves as the nodal agency for promoting innovation and entrepreneurship among engineering students and faculty across Karnataka.</p>
+    <p>Located in the heart of VTU's main campus in Belagavi, VRIF offers:</p>
+    <ul>
+      <li>Hands-on experience with cutting-edge technologies</li>
+      <li>Value-added education programs beyond the curriculum</li>
+      <li>Industry-relevant skill development workshops</li>
+      <li>Mentorship from industry experts and successful entrepreneurs</li>
+      <li>Funding opportunities for promising research projects</li>
+      <li>Incubation support for student startups</li>
+    </ul>
+  </section>
+
+  <section id="programs">
+    <h2>Our Programs</h2>
+    <p>VRIF offers a wide range of programs designed to enhance technical skills, foster innovation, and promote entrepreneurship among students and faculty:</p>
+    
+    <div class="grid-container">
+      <div class="card">
+        <div class="card-img">
+          <img src="https://online.vtu.ac.in/uploads/minor_degree/1690178373-jWBuE6b6Gt.jpg" alt="Technical Workshops">
+        </div>
+        <div class="card-content">
+          <h3>Technical Workshops</h3>
+          <ul>
+            <li>AI & Machine Learning</li>
+            <li>IoT and Embedded Systems</li>
+            <li>Cloud Computing</li>
+            <li>Blockchain Technology</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://i0.wp.com/belagaviinfra.co.in/wp-content/uploads/2022/03/IMG-20220306-WA0000.jpg?fit=1024%2C768&ssl=1" alt="Innovation Challenges">
+        </div>
+        <div class="card-content">
+          <h3>Innovation Challenges</h3>
+          <ul>
+            <li>Annual Hackathon</li>
+            <li>Smart India Hackathon</li>
+            <li>Industry Problem Solving</li>
+            <li>Social Innovation Contests</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw3RXxcoRYCY7zx6gzaqmdAtUpcBUvQr_Oug&s" alt="Startup Programs">
+        </div>
+        <div class="card-content">
+          <h3>Startup Programs</h3>
+          <ul>
+            <li>Pre-incubation Support</li>
+            <li>Seed Funding</li>
+            <li>Mentorship Network</li>
+            <li>Investor Connect</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>VRIF Gallery</h2>
+    <p>Explore our facilities and events through these images from VRIF, VTU Belagavi:</p>
+    
+    <div class="grid-container">
+      <div class="card">
+        <div class="card-img">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBag84z-xFnHnKsKIlI9Xkv-247h5fs3MquQ&s" alt="VRIF Lab 1">
+        </div>
+        <div class="card-content">
+          <h3>Research Laboratory</h3>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS06hOpuEFH_cD370gmINlX_aoK493FIr3l9Q&s" alt="VRIF Event">
+        </div>
+        <div class="card-content">
+          <h3>Innovation Workshop</h3>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="data:image/jpeg;base64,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" alt="VRIF Startup">
+        </div>
+        <div class="card-content">
+          <h3>Startup Pitch Session</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact VRIF</h2>
+    <p>Get in touch with us for more information about our programs and initiatives:</p>
+    
+    <div class="contact-info">
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="contact-text">
+          <h3>Address</h3>
+          <p>Visvesvaraya Technological University<br>
+          "Jnana Sangama", Belagavi - 590018<br>
+          Karnataka, India</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-phone-alt"></i>
+        </div>
+        <div class="contact-text">
+          <h3>Phone</h3>
+          <p><a href="tel:+918312498100">+91 831 249 8100</a><br>
+          <a href="tel:+918312498101">+91 831 249 8101</a></p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="contact-text">
+          <h3>Email</h3>
+          <p><a href="mailto:vrif@vtu.ac.in">vrif@vtu.ac.in</a><br>
+          <a href="mailto:re@vtu.ac.in">re@vtu.ac.in</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <h2>Apply for VRIF Programs</h2>
+    <p>Fill out the form below to apply for our innovation and entrepreneurship programs:</p>
+    
+    <form id="applyForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Mobile Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="college">College/Organization</label>
+        <input type="text" id="college" name="college" placeholder="Your college or organization" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="program">Select Program</label>
+        <select id="program" name="program" required>
+          <option value="">-- Choose a Program --</option>
+          <option value="Technical Workshop">Technical Workshop</option>
+          <option value="Innovation Challenge">Innovation Challenge</option>
+          <option value="Startup Incubation">Startup Incubation</option>
+          <option value="Research Grant">Research Grant</option>
+          <option value="Industry Project">Industry Project</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="message">Why are you interested in this program?</label>
+        <textarea id="message" name="message" rows="4" placeholder="Describe your background and interests..." required></textarea>
+      </div>
+      
+      <button type="submit"><i class="fas fa-paper-plane"></i> Submit Application</button>
+      <p id="formStatus" style="margin-top: 1rem; font-weight: 600;"></p>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <div class="footer-logo">
+          <i class="fas fa-atom"></i> VRIF
+        </div>
+        <p>Visvesvaraya Research and Innovation Foundation, established by VTU to promote innovation, research and entrepreneurship among engineering students and faculty.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#about"><i class="fas fa-chevron-right"></i> About VRIF</a></li>
+          <li><a href="#programs"><i class="fas fa-chevron-right"></i> Programs</a></li>
+          <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+          <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-contact">
+        <h3>Contact Info</h3>
+        <p><i class="fas fa-map-marker-alt"></i> VTU Campus, Jnana Sangama, Belagavi - 590018</p>
+        <p><i class="fas fa-phone-alt"></i> +91 831 249 8100</p>
+        <p><i class="fas fa-envelope"></i> vrif@vtu.ac.in</p>
+        <p><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 5:00 PM</p>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      &copy; 2025 Visvesvaraya Research and Innovation Foundation. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Image Slider Functionality
+    const slider = document.querySelector('.hero-slider');
+    const slides = document.querySelectorAll('.hero-slide');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    let currentIndex = 0;
+    const slideCount = slides.length;
+
+    function updateSlider() {
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slideCount;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+      updateSlider();
+    }
+
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    // Auto slide change every 5 seconds
+    setInterval(nextSlide, 5000);
+
+    // Form Submission with Validation
+    document.getElementById('applyForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      
+      const form = event.target;
+      const formData = new FormData(form);
+      const statusElement = document.getElementById('formStatus');
+      
+      // Simple validation
+      let isValid = true;
+      formData.forEach((value, key) => {
+        if (!value.trim() && key !== 'message') {
+          isValid = false;
+          const input = form.querySelector(`[name="${key}"]`);
+          input.style.borderColor = 'red';
+          input.addEventListener('input', function() {
+            if (this.value.trim()) {
+              this.style.borderColor = '#ddd';
+            }
+          });
+        }
+      });
+      
+      if (!isValid) {
+        statusElement.textContent = 'Please fill all required fields.';
+        statusElement.style.color = 'red';
+        return;
+      }
+      
+      // Simulate form submission
+      statusElement.textContent = 'Application submitted successfully! We will contact you soon.';
+      statusElement.style.color = 'green';
+      form.reset();
+      
+      // Reset status message after 5 seconds
+      setTimeout(() => {
+        statusElement.textContent = '';
+      }, 5000);
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Add intersection observer for animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    // Observe sections
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+
+    // Observe form groups
+    document.querySelectorAll('.form-group').forEach(group => {
+      observer.observe(group);
+    });
+
+    // Observe footer sections
+    document.querySelectorAll('.footer-container > div').forEach(div => {
+      observer.observe(div);
+    });
+
+    // Enhance slider animation
+    function updateSlider() {
+      slider.style.transition = 'transform 0.5s ease-in-out';
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    // Add animation to form submission
+    document.getElementById('applyForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      
+      const form = event.target;
+      const formData = new FormData(form);
+      const statusElement = document.getElementById('formStatus');
+      
+      // Add animation to status message
+      statusElement.style.animation = 'fadeIn 0.5s ease-out';
+      
+      // Rest of the form submission code...
+    });
+  </script>
+
+</body>
+</html>
